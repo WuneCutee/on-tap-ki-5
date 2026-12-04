@@ -4,11 +4,11 @@ Web ôn tập trắc nghiệm kì 5, gộp nhiều môn trong một trang: https
 
 | Mã môn | Tên môn | Số câu |
 | --- | --- | --- |
-| DSR301 | Data Science with R | 262 |
-| DPL302 | Deep Learning | 252 |
+| BDI | Big Data | 462 |
 
 - Vào trang sẽ hỏi tên, sau đó chọn mã môn. Tiến trình mỗi môn được lưu riêng theo tên.
-- Mỗi câu hiển thị đúng ảnh cắt từ slide (câu hỏi và các đáp án), đáp án đã được kiểm tra lại.
+- Mỗi câu hiển thị đúng ảnh cắt từ slide (câu hỏi và các đáp án), đáp án lấy từ ghi chú slide và đã được kiểm tra lại.
+- Các câu chia theo phần của slide: câu giống nhau, đúng/sai, chọn nhiều đáp án, số liệu & lab, NOT/EXCEPT, câu ngắn, trung bình, dài.
 - Trả lời xong hiện giải thích và mẹo nhớ; trả lời đúng thì tự chuyển câu sau 2 giây.
 - Nút **Học câu sai & chưa học** bỏ qua các câu đã trả lời đúng.
 - Nút **Xoá tiến trình môn này** để học lại từ đầu.
@@ -20,7 +20,7 @@ Web ôn tập trắc nghiệm kì 5, gộp nhiều môn trong một trang: https
 | File | Nội dung |
 | --- | --- |
 | `index.html` | Toàn bộ giao diện và logic |
-| `data/dsr301.js`, `data/dpl302.js` | Câu hỏi từng môn (ảnh WebP nhúng sẵn, đáp án, giải thích, mẹo), chỉ tải khi chọn môn |
+| `data/bdi.js` | Câu hỏi từng môn (ảnh WebP nhúng sẵn, đáp án, giải thích, mẹo), chỉ tải khi chọn môn |
 | `config.js` | Địa chỉ Worker để đồng bộ tiến trình (để trống = chỉ lưu trên trình duyệt) |
 | `worker/worker.js` | Cloudflare Worker ghi tiến trình thành `progress/<ten>.json` trên nhánh `progress` |
 

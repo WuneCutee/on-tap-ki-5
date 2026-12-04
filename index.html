@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ôn Tập Kì 5</title>
-<meta name="description" content="Ôn tập trắc nghiệm kì 5: DSR301 (Data Science with R) và DPL302 (Deep Learning), có giải thích, mẹo và lưu tiến trình theo tên.">
+<meta name="description" content="Ôn tập trắc nghiệm kì 5: BDI (Big Data), có giải thích, mẹo và lưu tiến trình theo tên.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -485,8 +485,7 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 (function(){
 "use strict";
 const SUBJECTS = [
-  {code: "DSR301", name: "Data Science with R", desc: "R, SQL, trực quan hoá ggplot2, Shiny, SpaceX capstone", count: 262, file: "data/dsr301.js", color: "#2f6fed"},
-  {code: "DPL302", name: "Deep Learning", desc: "Neural networks, tối ưu, CNN, RNN/LSTM, attention & Transformer", count: 252, file: "data/dpl302.js", color: "#ff6b4a"}
+  {code: "BDI", name: "Big Data", desc: "6V, Hadoop/Spark, NoSQL, tích hợp dữ liệu, machine learning, graph analytics", count: 462, file: "data/bdi.js", color: "#2f6fed"}
 ];
 const SYNC_URL = (window.DSR_SYNC_URL || "").replace(/\/+$/, "");
 const KEY = "dsr301-quiz-v2", OLD_KEY = "dsr301-quiz-v1";
@@ -819,7 +818,7 @@ function renderQ(animate, pos, dir = 1){
   picked = [];
   const paint = () => {
     updateCounts();
-    $("qmeta").innerHTML = `<span class="tag">${esc(SUBJ.code)}</span><span class="tag">${esc(q.t)}</span><span class="tag">Slide #${q.id}</span>` +
+    $("qmeta").innerHTML = `<span class="tag">${esc(SUBJ.code)}</span><span class="tag">${esc(q.t)}</span><span class="tag">Câu #${q.id}</span>` +
       (need > 1 ? `<span class="tag multi">Chọn ${need} đáp án</span>` : "") +
       (pos < s.idx ? `<span class="tag review">Đang xem lại</span>` : "") +
       (!review && s.retry[id] && s.first[id] === false ? `<span class="tag retry">Làm lại câu sai</span>` : "");
@@ -956,7 +955,7 @@ function finish(){
   $("wrongTitle").textContent = wrong.length ? `Câu làm sai (${wrong.length})` : "Câu làm sai";
   $("wrongList").innerHTML = wrong.length ? wrong.map(i => {
     const q = byId[i];
-    return `<details class="witem"><summary><span class="chev">▶</span><span class="t">Slide #${q.id}<small>${esc(q.t)}</small></span>` +
+    return `<details class="witem"><summary><span class="chev">▶</span><span class="t">Câu #${q.id}<small>${esc(q.t)}</small></span>` +
       `<span class="chip bad" title="Bạn chọn">${s.picks[i] || "—"}</span><span class="chip ok" title="Đáp án đúng">${q.a}</span></summary>` +
       `<div class="body"><div class="slide"><img src="${q.img}" width="${q.w}" height="${q.h}" alt="Câu hỏi slide ${q.id}" loading="lazy"></div>` +
       `<p class="exp">${fmtText(q.x)}</p>${q.tip ? `<div class="tip"><span class="ic">${ICON_TIP}</span><span><b>Mẹo nhớ</b>${fmtText(q.tip)}</span></div>` : ""}</div></details>`;
