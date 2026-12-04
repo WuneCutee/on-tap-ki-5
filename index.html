@@ -422,7 +422,7 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
       <div class="checkrow" id="checkRow" hidden><span class="note" id="multiNote"></span><button class="btn primary" id="checkBtn" disabled>Kiểm tra</button></div>
     </section>
     <section id="feedback" class="glass feedback" hidden></section>
-    <div class="hint"><span><kbd>A</kbd>–<kbd>E</kbd> hoặc <kbd>1</kbd>–<kbd>5</kbd> để chọn</span><span><kbd>Enter</kbd> kiểm tra / câu tiếp</span><span><kbd>←</kbd> <kbd>→</kbd> câu trước / sau</span></div>
+    <div class="hint"><span><kbd>A</kbd>–<kbd>H</kbd> hoặc <kbd>1</kbd>–<kbd>8</kbd> để chọn</span><span><kbd>Enter</kbd> kiểm tra / câu tiếp</span><span><kbd>←</kbd> <kbd>→</kbd> câu trước / sau</span></div>
   </main>
 
   <!-- RESULTS -->
@@ -490,7 +490,7 @@ const SUBJECTS = [
 const SYNC_URL = (window.DSR_SYNC_URL || "").replace(/\/+$/, "");
 const KEY = "dsr301-quiz-v2", OLD_KEY = "dsr301-quiz-v1";
 const $ = id => document.getElementById(id);
-const LET = "ABCDE", AUTO_MS = 2000;
+const LET = "ABCDEFGH", AUTO_MS = 2000;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- helpers ---------- */
@@ -823,7 +823,7 @@ function renderQ(animate, pos, dir = 1){
       (pos < s.idx ? `<span class="tag review">Đang xem lại</span>` : "") +
       (!review && s.retry[id] && s.first[id] === false ? `<span class="tag retry">Làm lại câu sai</span>` : "");
     const img = $("qimg"); img.src = q.img; img.width = q.w; img.height = q.h;
-    const box = $("answers"); box.style.setProperty("--n", q.n);
+    const box = $("answers"); box.style.setProperty("--n", q.n <= 5 ? q.n : Math.ceil(q.n / 2));
     box.innerHTML = LET.slice(0, q.n).split("").map((L, i) => `<button class="ans" data-l="${L}" aria-pressed="false">${L}<span class="k">${i + 1}</span></button>`).join("");
     $("feedback").hidden = true; $("feedback").innerHTML = "";
     if (review){
@@ -921,7 +921,7 @@ function next(){
 document.addEventListener("keydown", e => {
   if (!$("nameModal").hidden || $("quiz").hidden || e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key.toUpperCase(); let L = null;
-  if (k.length === 1 && LET.includes(k)) L = k; else if (/^[1-5]$/.test(k)) L = LET[+k - 1];
+  if (k.length === 1 && LET.includes(k)) L = k; else if (/^[1-8]$/.test(k)) L = LET[+k - 1];
   if (L){ e.preventDefault(); choose(L); return; }
   const s = S && S.session; if (!s) return;
   if (e.key === "ArrowLeft"){ e.preventDefault(); goBack(); return; }
