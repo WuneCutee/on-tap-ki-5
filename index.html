@@ -214,6 +214,11 @@ kbd{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line-2);bord
 .tag.review{background:var(--accent-soft);color:var(--accent)}
 .slide{background:#fff;border-radius:16px;border:1px solid var(--line);padding:16px;display:flex;justify-content:center}
 .slide img{display:block;width:100%;height:auto;max-height:60vh;object-fit:contain}
+.tq{width:100%;color:#1f2937;font-size:17px;line-height:1.5}
+.tq .qs{margin:0 0 12px;font-weight:600;white-space:pre-wrap}
+.tq ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tq li{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1px solid #e5e7eb;border-radius:10px;background:#f9fafb}
+.tq li b{color:#2f6fed;min-width:1.2em}
 .answers{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
 .ans{position:relative;border:2px solid var(--line-2);background:var(--surface);border-radius:18px;padding:16px 0;font-family:var(--f-display);font-size:22px;font-weight:700;
   transition:transform .2s var(--spring),border-color .2s,background .2s,box-shadow .2s,color .2s;overflow:visible}
@@ -417,7 +422,7 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
     </div>
     <section class="glass pad qcard" id="qcard">
       <div class="qmeta" id="qmeta"></div>
-      <div class="slide"><img id="qimg" alt="Câu hỏi và các lựa chọn"></div>
+      <div class="slide" id="qslide"></div>
       <div class="answers" id="answers"></div>
       <div class="checkrow" id="checkRow" hidden><span class="note" id="multiNote"></span><button class="btn primary" id="checkBtn" disabled>Kiểm tra</button></div>
     </section>
@@ -485,7 +490,7 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 (function(){
 "use strict";
 const SUBJECTS = [
-  {code: "BDI", name: "Big Data", desc: "6V, Hadoop/Spark, NoSQL, tích hợp dữ liệu, machine learning, graph analytics", count: 462, file: "data/bdi.js", color: "#2f6fed"}
+  {code: "BDI", name: "Big Data", desc: "6V, Hadoop/Spark, NoSQL, tích hợp dữ liệu, machine learning, graph analytics", count: 514, file: "data/bdi.js", color: "#2f6fed"}
 ];
 const SYNC_URL = (window.DSR_SYNC_URL || "").replace(/\/+$/, "");
 const KEY = "dsr301-quiz-v2", OLD_KEY = "dsr301-quiz-v1";
@@ -495,6 +500,9 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- helpers ---------- */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slideHTML = q => q.img
+  ? `<img src="${q.img}" width="${q.w}" height="${q.h}" alt="Câu hỏi và các lựa chọn" loading="lazy">`
+  : `<div class="tq"><p class="qs">${esc(q.q)}</p><ol>${q.o.map((o, i) => `<li><b>${LET[i]}</b><span>${esc(o)}</span></li>`).join("")}</ol></div>`;
 const fmtText = s => esc(s).replace(/\b([A-Za-z_][\w.]*\([^()]*\)|[A-Za-z_]+\$[A-Za-z_]+|%>%)/g, '<span class="mono">$1</span>');
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const fmtTime = ms => { const s = Math.round(ms / 1000), m = Math.floor(s / 60); return m + ":" + String(s % 60).padStart(2, "0"); };
@@ -822,7 +830,7 @@ function renderQ(animate, pos, dir = 1){
       (need > 1 ? `<span class="tag multi">Chọn ${need} đáp án</span>` : "") +
       (pos < s.idx ? `<span class="tag review">Đang xem lại</span>` : "") +
       (!review && s.retry[id] && s.first[id] === false ? `<span class="tag retry">Làm lại câu sai</span>` : "");
-    const img = $("qimg"); img.src = q.img; img.width = q.w; img.height = q.h;
+    $("qslide").innerHTML = slideHTML(q);
     const box = $("answers"); box.style.setProperty("--n", q.n <= 5 ? q.n : Math.ceil(q.n / 2));
     box.innerHTML = LET.slice(0, q.n).split("").map((L, i) => `<button class="ans" data-l="${L}" aria-pressed="false">${L}<span class="k">${i + 1}</span></button>`).join("");
     $("feedback").hidden = true; $("feedback").innerHTML = "";
@@ -957,7 +965,7 @@ function finish(){
     const q = byId[i];
     return `<details class="witem"><summary><span class="chev">▶</span><span class="t">Câu #${q.id}<small>${esc(q.t)}</small></span>` +
       `<span class="chip bad" title="Bạn chọn">${s.picks[i] || "—"}</span><span class="chip ok" title="Đáp án đúng">${q.a}</span></summary>` +
-      `<div class="body"><div class="slide"><img src="${q.img}" width="${q.w}" height="${q.h}" alt="Câu hỏi slide ${q.id}" loading="lazy"></div>` +
+      `<div class="body"><div class="slide">${slideHTML(q)}</div>` +
       `<p class="exp">${fmtText(q.x)}</p>${q.tip ? `<div class="tip"><span class="ic">${ICON_TIP}</span><span><b>Mẹo nhớ</b>${fmtText(q.tip)}</span></div>` : ""}</div></details>`;
   }).join("") : `<div class="empty">Không có câu nào sai lần đầu. Quá đỉnh!</div>`;
   $("retryWrongBtn").hidden = !wrong.length;

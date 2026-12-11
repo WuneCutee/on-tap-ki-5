@@ -4,7 +4,7 @@ Web ôn tập trắc nghiệm kì 5, gộp nhiều môn trong một trang: https
 
 | Mã môn | Tên môn | Số câu |
 | --- | --- | --- |
-| BDI | Big Data | 462 |
+| BDI | Big Data | 514 |
 
 - Vào trang sẽ hỏi tên, sau đó chọn mã môn. Tiến trình mỗi môn được lưu riêng theo tên.
 - Mỗi câu hiển thị đúng ảnh cắt từ slide (câu hỏi và các đáp án), đáp án lấy từ ghi chú slide và đã được kiểm tra lại.
